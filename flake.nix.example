@@ -1,0 +1,60 @@
+{
+  description = "Example SMTP & IMAP server using postal";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs";
+    postal.url = "github:koenw/postal";
+  };
+
+  outputs = { self, nixpkgs, postal }@inputs: {
+    nixosConfigurations."mymailserver" = nixpkgs.lib.nixosSystem {
+      system = "x86_64";
+      modules = [
+        postal.nixosModules.postal
+        ({config, pkgs, lib, ...}:
+        {
+          networking = {
+            hostname = "mymailserver";
+            domain = "example.com";
+            # We're using dhcp so the example "just works" for most. In
+            # production you'd configure a static IP ofc.
+            useDHCP = true;
+          };
+
+          # Uncomment to use let's encryt to provision SMTP, IMAP and HTTPS
+          # certificates.
+          # security.acme.acceptTerms = true;
+          # security.acme.defaults.email = <your email address>;
+
+          users.groups.bla = {};
+          users.users.bla = {
+            isNormalUser = true;
+            extraGroups = [ "wheel" ];
+            group = "bla";
+          #   openssh.authorizedKeys.keys = [
+          #     "ssh-ed25519 AAAAXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX bla@purple"
+          #   ];
+              initialHashedPassword = "blablabla";
+          # };
+
+
+          # Now the fun stuff :)
+          postal = {
+            enable = true;
+            # Domains you want to receive mail for, or send as
+            domains = [ "example.net" "example.org" ];
+            mailboxes = [
+              {
+                user = "alice", addresses = [
+                  "alice@example.org"
+                  "alice88@example.net"
+                ];
+                user = "bob", addresses = [ "bob@example.org" ];
+              }
+            ];
+          };
+        })
+      ];
+    };
+  };
+}
