@@ -25,7 +25,7 @@ let
               (flatten (attrVals ["addresses"]  mailbox))
             )
           ) +
-        "],"
+        "]"
       )) super.mailboxes
     ))}
     }
