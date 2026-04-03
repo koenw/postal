@@ -51,8 +51,12 @@ let
             file=sys.stderr)
           continue
 
+        sieve_dir = Path(root) / Path(username) / Path("sieve")
+
+        os.makedirs(sieve_dir, mode=0o771, exist_ok=True)
+
         for name, example in examples.items():
-          path = Path(root) / Path(username) / Path("sieve") / Path(name + ".sieve.example")
+          path = sieve_dir / Path(name + ".sieve.example")
           with open(path, "w") as f:
             f.write(example)
             os.chown(path, user.pw_uid, -1)
