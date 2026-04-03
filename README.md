@@ -24,9 +24,12 @@ Here we're adding the `example.com` domain to a server with FQDN
     and disallows others. See http://www.open-spf.org/ for details.
 
     E.g. `example.com.  1800 IN TXT "v=spf1 mx a -all"`
+1)  **Publish an `MX` record** to point to the mail server.
+
+    E.g. `example.com.  1800 IN MX "10 smtp.example.com."`
 1)  **Generate & publish your [DKIM](https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail) public keys**:
     1)  Generate a DKIM signing keypair for the domain. The default configuration
-        uses the fqdn of the mail server as the DKIM selector (passed to
+        uses the FQDN of the mail server as the DKIM selector (passed to
         `opendkim-genkey` the `-s` argument), substituting `.` with `_` (e.g.
         `smtp_example_net`).
 
