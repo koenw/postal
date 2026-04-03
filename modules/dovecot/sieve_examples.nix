@@ -8,7 +8,7 @@ let
     #!${pkgs.python3}/bin/python3
 
     import argparse
-    import os, stat
+    import os, stat, sys
     import pwd
     from pathlib import Path
 

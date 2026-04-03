@@ -9,8 +9,8 @@ let
 
 
       import argparse
-      import os, stat
-      import pwd, grp, spwd
+      import os, stat, sys
+      import pwd, grp
       import typing
 
       mailboxes = {

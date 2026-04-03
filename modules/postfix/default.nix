@@ -30,14 +30,6 @@ in {
   config = mkIf cfg.enable {
     services.postfix = {
       enable = true;
-      hostname = cfg.hostname;
-
-      networks = ["127.0.0.0/8"] ++ cfg.trustedNetworks;
-
-      sslKey = mkIf super.acme.enable "/var/lib/acme/${cfg.hostname}/key.pem";
-      sslCert = mkIf super.acme.enable "/var/lib/acme/${cfg.hostname}/fullchain.pem";
-
-      recipientDelimiter = ".";
 
       enableSubmission = true;
       enableSubmissions = true;
@@ -51,7 +43,11 @@ in {
         smtpd_sasl_auth_enable = "yes";
       };
 
-      config = {
+      settings.main = {
+        myhostname = cfg.hostname;
+
+        mynetworks = ["127.0.0.0/8"] ++ cfg.trustedNetworks;
+
         inet_protocols = [ "ipv4" "ipv6" ];
 
         #virtual_mailbox_domains = cfg.domains;
@@ -59,11 +55,16 @@ in {
         virtual_mailbox_maps = "texthash:${virtual_mailbox_maps}";
         virtual_transport = "lmtp:unix:/run/dovecot2/lmtp";
 
+        smtpd_tls_chain_files = [
+          "/var/lib/acme/${cfg.hostname}/key.pem"
+          "/var/lib/acme/${cfg.hostname}/fullchain.pem"
+        ];
+
         smtpd_sasl_type = "dovecot";
         smtpd_sasl_path = "/var/run/dovecot2/auth";
         smtpd_sasl_auth_enable = true;
 
-        message_size_limit = "51200000";
+        message_size_limit = 51200000;
 
         smtpd_helo_required = true;
         smtpd_helo_restrictions = [
@@ -127,9 +128,12 @@ in {
         #smtp_tls_security_level = dane
 
         policyd-spf_time_limit = "300";
+
+        recipient_delimiter = ".";
       };
 
-      masterConfig."policyd-spf" = {
+      #masterConfig."policyd-spf" = {
+      settings.master."policyd-spf" = {
         type = "unix";
         privileged = true;
         command = "spawn user=nobody argv=${pkgs.spf-engine}/bin/policyd-spf ${pkgs.spf-engine}/etc/python-policyd-spf/policyd-spf.conf";

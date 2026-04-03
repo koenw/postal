@@ -23,10 +23,6 @@ in {
 
       mailLocation = "maildir:${cfg.mail_root}/%d/%n";
 
-      modules = [
-        pkgs.dovecot_pigeonhole
-      ];
-
       extraConfig = ''
         ssl = yes
         disable_plaintext_auth = yes
@@ -113,6 +109,10 @@ in {
         }
       '';
     };
+
+    environment.systemPackages = with pkgs; [
+      dovecot_pigeonhole
+    ];
 
     security.acme = mkIf super.acme.enable {
       certs."${cfg.hostname}" = {

@@ -6,6 +6,11 @@ let
   super = config.postal;
 in {
   config = mkIf cfg.enable {
+
+    nixpkgs.config.permittedInsecurePackages = [
+      "opendkim-2.11.0-Beta2"
+    ];
+
     services.opendkim = {
       enable = true;
       group = "${super.postfix.milterGroup}";
@@ -14,7 +19,7 @@ in {
       configFile = "/etc/opendkim/opendkim.conf";
     };
 
-    services.postfix.config = {
+    services.postfix.settings.main = {
       smtpd_milters = [
         "unix:/run/opendkim/opendkim.sock"
       ];
