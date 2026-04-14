@@ -188,4 +188,20 @@ in {
       default = config.postal.enable;
     };
   };
+
+  options.postal.grafana = {
+    enable = mkOption {
+      type = types.bool;
+      default = false;
+      example = true;
+      description = (mdDoc "Enable local grafana instance (with tls + acme)");
+    };
+
+    domain = mkOption {
+      type = types.str;
+      default = strings.concatStrings [ "grafana" "." cfg.klokkijker.fqdn ];
+      example = "grafana.time.example.com";
+      description = (mdDoc "The domain that grafana will be listening on. This domain should be globally resolvable for ACME and point to us.");
+    };
+  };
 }

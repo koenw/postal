@@ -25,6 +25,9 @@ in {
     environment.etc."postal/modules/dovecot/sync-dovecot-userdb.nix".source = ./modules/dovecot/sync-dovecot-userdb.nix;
     environment.etc."postal/modules/dovecot/create_user_maildirs.nix".source = ./modules/dovecot/create_user_maildirs.nix;
     environment.etc."postal/modules/dovecot/sieve_examples.nix".source = ./modules/dovecot/sieve_examples.nix;
+
+    environment.etc."postal/modules/prometheus.nix".source = ./modules/prometheus.nix;
+    environment.etc."postal/modules/grafana.nix".source = ./modules/grafana.nix;
   };
 
   imports = [
