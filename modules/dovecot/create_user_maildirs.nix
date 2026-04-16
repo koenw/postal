@@ -68,7 +68,7 @@ let
 
             user, domain = email.split("@")
             # This directory will be used to store mail
-            os.makedirs(root / domain / user, mode=0o700, exist_ok=True)
+            os.makedirs(root / domain / user, mode=0o701, exist_ok=True)
             os.chown(root / domain / user, uid, gid)
 
 
