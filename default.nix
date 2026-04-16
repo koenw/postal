@@ -19,7 +19,7 @@ in {
     environment.etc."postal/modules/postfix/spamassassin.nix".source = ./modules/postfix/spamassassin.nix;
     environment.etc."postal/modules/postfix/spf-engine.nix".source = ./modules/postfix/spf-engine.nix;
     environment.etc."postal/modules/postfix/opendkim.nix".source = ./modules/postfix/opendkim.nix;
-    environment.etc."postal/modules/postfix/default.nix".source = ./modules/postfix/defaut.nix;
+    environment.etc."postal/modules/postfix/default.nix".source = ./modules/postfix/default.nix;
 
     environment.etc."postal/modules/dovecot/default.nix".source = ./modules/dovecot/default.nix;
     environment.etc."postal/modules/dovecot/sync-dovecot-userdb.nix".source = ./modules/dovecot/sync-dovecot-userdb.nix;
