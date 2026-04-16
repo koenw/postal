@@ -9,7 +9,7 @@ in {
       postfix.enable = true;
     };
 
-    services.postfix.config = {
+    services.postfix.settings.main = {
       smtpd_milters = [
         "unix:/run/rspamd/rspamd-milter.sock"
       ];
