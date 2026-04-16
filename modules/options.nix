@@ -189,6 +189,15 @@ in {
     };
   };
 
+  options.postal.prometheus = {
+    enable = mkOption {
+      type = types.bool;
+      default = false;
+      example = true;
+      description = "Enable prometheus exporters";
+    };
+  };
+
   options.postal.grafana = {
     enable = mkOption {
       type = types.bool;
@@ -197,10 +206,16 @@ in {
       description = (mdDoc "Enable local grafana instance (with tls + acme)");
     };
 
+    secret_key = mkOption {
+      type = types.str;
+      default = "SW2YcwTIb9zpOOhoPsMm";
+      description = "See https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-database-encryption/#re-encrypt-secrets on how to re-encrypt.";
+    };
+
     domain = mkOption {
       type = types.str;
-      default = strings.concatStrings [ "grafana" "." cfg.klokkijker.fqdn ];
-      example = "grafana.time.example.com";
+      default = strings.concatStrings [ "grafana" "." cfg.fqdn ];
+      example = "grafana.mail.example.com";
       description = (mdDoc "The domain that grafana will be listening on. This domain should be globally resolvable for ACME and point to us.");
     };
   };

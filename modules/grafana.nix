@@ -5,22 +5,33 @@ let
   super = config.postal;
 in {
   config = mkIf cfg.enable {
-    super.prometheus.enable = true;
+    postal.prometheus.enable = true;
 
     services.grafana = {
       enable = true;
-      settings.server = {
-        http_port = 2342;
-        http_addr = "127.0.0.1";
-        domain = cfg.grafana.domain;
-        serve_from_sub_path = false;
-        root_url = "https://${cfg.grafana.domain}/";
-        enable_gzip = true;
+      settings = {
+        server = {
+          http_port = 2342;
+          http_addr = "127.0.0.1";
+          domain = cfg.domain;
+          serve_from_sub_path = false;
+          root_url = "https://${cfg.domain}/";
+          enable_gzip = true;
+        };
+        security.secret_key = cfg.secret_key;
+        auth = {
+          "anonymous.enabled" = false;
+          "anonymous.org_name" = "anonymous";
+        };
       };
-      settings.auth = {
-        "anonymous.enabled" = false;
-        "anonymous.org_name" = "anonymous";
-      };
+      provision.datasources.settings.datasources = [
+        {
+          name = "prometheus";
+          editable = false;
+          type = "prometheus";
+          url = "http://localhost:${toString config.services.prometheus.port}/";
+        }
+      ];
     };
 
     networking.firewall = {
@@ -31,7 +42,7 @@ in {
       enable = true;
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
-      virtualHosts."${cfg.grafana.domain}" = {
+      virtualHosts."${cfg.domain}" = {
         addSSL = true;
         enableACME = true;
         locations."/" = {

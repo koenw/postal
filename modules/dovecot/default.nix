@@ -5,6 +5,30 @@ let
 
   super = config.postal;
 
+  exporter-config = ''
+    service old-stats {
+        unix_listener old-stats {
+          user = dovecot-exporter
+          group = dovecot-exporter
+          mode = 0660
+        }
+        fifo_listener old-stats-mail {
+          mode = 0660
+          user = ${config.services.dovecot2.user}
+          group = ${config.services.dovecot2.group}
+        }
+        fifo_listener old-stats-user {
+          mode = 0660
+          user = ${config.services.dovecot2.user}
+          group = ${config.services.dovecot2.group}
+        }
+      }
+      plugin {
+        old_stats_refresh = 30 secs
+        old_stats_track_cmds = yes
+      }
+  '';
+
 in {
   config = mkIf cfg.enable {
     services.dovecot2 = {
@@ -22,6 +46,8 @@ in {
       enablePAM = false;
 
       mailLocation = "maildir:${cfg.mail_root}/%d/%n";
+
+      mailPlugins.globally.enable = [] ++ (lib.optionals super.prometheus.enable ["old_stats"]);
 
       extraConfig = ''
         ssl = yes
@@ -107,6 +133,8 @@ in {
           sieve_extensions = +vacation +vacation-seconds
           imapsieve_url = "sieve://${cfg.hostname}"
         }
+
+        ${if super.prometheus.enable then exporter-config else ""}
       '';
     };
 

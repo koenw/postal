@@ -5,12 +5,39 @@ let
   super = config.postal;
 in {
   config = mkIf cfg.enable {
-    services.prometheus.exporters = {
-      postfix.enable = true;
-      dovecot.enable = true;
-      rspamd.enable = true;
+    services.prometheus = {
+      enable = true;
+      exporters = {
+        postfix.enable = true;
+        dovecot = {
+          enable = true;
+          socketPath = "/var/run/dovecot2/old-stats";
+        };
+        node.enable = true;
+      };
+      globalConfig.scrape_interval = "10s";
+      scrapeConfigs = [
+        {
+          job_name = "postfix";
+          static_configs = [{
+            targets = [ "localhost:${toString config.services.prometheus.exporters.postfix.port}" ];
+          }];
+        }
+        {
+          job_name = "dovecot";
+          static_configs = [{
+            targets = [ "localhost:${toString config.services.prometheus.exporters.dovecot.port}" ];
+          }];
+        }
+        {
+          job_name = "node";
+          static_configs = [{
+            targets = [ "localhost:${toString config.services.prometheus.exporters.node.port}" ];
+          }];
+        }
+      ];
+
     };
 
-    services.prometheus.enable = true;
   };
 }
