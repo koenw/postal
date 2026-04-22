@@ -159,14 +159,6 @@ in {
     };
   };
 
-  options.postal.spamAssassin = {
-    enable = mkOption {
-      type = types.bool;
-      default = config.postal.postfix.enable;
-      description = "Enable SpamAssassin integration";
-    };
-  };
-
   options.postal.rspamd = {
     enable = mkOption {
       type = types.bool;

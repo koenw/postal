@@ -50,7 +50,6 @@ in {
 
         inet_protocols = [ "ipv4" "ipv6" ];
 
-        #virtual_mailbox_domains = cfg.domains;
         virtual_mailbox_domains = "${virtual_mailbox_domains}";
         virtual_mailbox_maps = "texthash:${virtual_mailbox_maps}";
         virtual_transport = "lmtp:unix:/run/dovecot2/lmtp";
@@ -169,7 +168,6 @@ in {
 
   imports = [
     ./opendkim.nix
-    #./spamassassin.nix
     ./rspamd.nix
   ];
 }
