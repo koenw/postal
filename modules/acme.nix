@@ -22,6 +22,7 @@ in {
       virtualHosts = {
         "${super.fqdn}" = {
           enableACME = true;
+          root = "/var/empty";
         };
       };
     };

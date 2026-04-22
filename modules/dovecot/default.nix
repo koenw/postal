@@ -155,6 +155,7 @@ in {
       virtualHosts = {
         "${cfg.hostname}" = {
           enableACME = true;
+          root = "/var/empty";
         };
       };
     };
