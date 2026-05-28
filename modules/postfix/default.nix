@@ -138,7 +138,7 @@ in {
 
         policyd-spf_time_limit = "300";
 
-        recipient_delimiter = ".";
+        recipient_delimiter = "+";
       };
 
       #masterConfig."policyd-spf" = {
