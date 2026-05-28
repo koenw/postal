@@ -17,6 +17,14 @@ let
      );
   };
 
+  virtual_alias_maps = pkgs.writeTextFile {
+    name = "alias_maps";
+    text = (
+      concatStringsSep "\n"
+      (attrValues (mapAttrs (from: to: "${from}         ${to}\n") super.aliases))
+    );
+  };
+
   virtual_mailbox_domains =
       concatStringsSep ", "
         (lists.imap1 (i: v: "${v}")
@@ -52,6 +60,8 @@ in {
 
         virtual_mailbox_domains = "${virtual_mailbox_domains}";
         virtual_mailbox_maps = "texthash:${virtual_mailbox_maps}";
+        virtual_alias_maps = "texthash:${virtual_alias_maps}";
+
         virtual_transport = "lmtp:unix:/run/dovecot2/lmtp";
 
         smtpd_tls_chain_files = [
@@ -93,7 +103,7 @@ in {
           "reject_non_fqdn_recipient"
           "reject_unknown_recipient_domain"
           "reject_unknown_sender_domain"
-          "reject_unverified_recipient"
+          "reject_unverified_recipient" # Makes aliases difficult
           "check_policy_service unix:private/policyd-spf"
           "check_client_access texthash:/etc/postfix_sender_whitelist"
           #"reject_rbl_client zen.spamhaus.org"

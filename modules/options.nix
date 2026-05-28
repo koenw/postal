@@ -19,6 +19,16 @@ in {
       description = (mdDoc "The FQDN");
     };
 
+    aliases = mkOption {
+      type = types.attrsOf types.str;
+      default = { };
+      example = {
+        "some_alias@example.com" =  "me@example.com";
+        "some_other_alias@example.com" =  "me@som_other_domain.example.com";
+      };
+      description = (mdDoc "Maps to postfix virtual aliases");
+    };
+
     mailboxes = mkOption {
       type = types.listOf (types.submodule {
         options = {
