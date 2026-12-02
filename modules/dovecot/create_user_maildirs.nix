@@ -1,10 +1,15 @@
-{ pkgs, lib, config, ... }:
-with lib;
-let
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+with lib; let
   cfg = config.postal.dovecot;
   super = config.postal;
-  create-user-maildirs = pkgs.writeScriptBin "create-user-maildirs"
-      ''
+  create-user-maildirs =
+    pkgs.writeScriptBin "create-user-maildirs"
+    ''
       #!${pkgs.python3}/bin/python3
 
       import argparse
@@ -15,25 +20,29 @@ let
 
       mailboxes = {
       ${(concatStringsSep ", " (
-        map (mailbox:
-          ("'" + (concatStrings
-                  (attrVals ["user"] mailbox)) +
-          "': " + "[" +
-            (concatStringsSep ", "
-              (map
-                (address: "'${address}'")
-                (flatten (attrVals ["addresses"]  mailbox))
-              )
-            ) +
-          "]"
-        )) super.mailboxes
+        map (mailbox: (
+          "'"
+          + (concatStrings
+            (attrVals ["user"] mailbox))
+          + "': "
+          + "["
+          + (
+            concatStringsSep ", "
+            (
+              map
+              (address: "'${address}'")
+              (flatten (attrVals ["addresses"] mailbox))
+            )
+          )
+          + "]"
+        ))
+        super.mailboxes
       ))}
       }
-      domains = [ ${(concatStringsSep ", " (
-        (map
+      domains = [ ${(
+        concatStringsSep ", " (map
           (x: "'${x}'")
-        super.domains)
-      )
+          super.domains)
       )}]
 
       dovecot_uid = pwd.getpwnam('${cfg.user}').pw_uid
@@ -82,15 +91,15 @@ let
         os.chown(args.maildir_root, dovecot_uid, dovecot_gid)
 
         create_maildirs(mailboxes, args.maildir_root)
-      '';
+    '';
 in {
-    systemd.services.create-user-maildirs = {
-      enable = true;
-      wantedBy = ["multi-user.target" "sysinit-reactivation.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        User = "root";
-        ExecStart = "${create-user-maildirs}/bin/create-user-maildirs --maildir-root ${cfg.mail_root}";
-      };
+  systemd.services.create-user-maildirs = {
+    enable = true;
+    wantedBy = ["multi-user.target" "sysinit-reactivation.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "root";
+      ExecStart = "${create-user-maildirs}/bin/create-user-maildirs --maildir-root ${cfg.mail_root}";
     };
+  };
 }

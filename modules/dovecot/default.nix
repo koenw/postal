@@ -1,6 +1,10 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.dovecot;
 
   super = config.postal;
@@ -28,7 +32,6 @@ let
         old_stats_track_cmds = yes
       }
   '';
-
 in {
   config = mkIf cfg.enable {
     services.dovecot2 = {
@@ -134,7 +137,11 @@ in {
           imapsieve_url = "sieve://${cfg.hostname}"
         }
 
-        ${if super.prometheus.enable then exporter-config else ""}
+        ${
+          if super.prometheus.enable
+          then exporter-config
+          else ""
+        }
       '';
     };
 
@@ -144,7 +151,7 @@ in {
 
     security.acme = mkIf super.acme.enable {
       certs."${cfg.hostname}" = {
-        reloadServices = [ "dovecot2.service" ];
+        reloadServices = ["dovecot2.service"];
         email = super.acme.email;
         webroot = config.services.nginx.virtualHosts."${cfg.hostname}".acmeRoot;
       };
@@ -160,7 +167,7 @@ in {
       };
     };
 
-    networking.firewall.allowedTCPPorts = [ 993 ];
+    networking.firewall.allowedTCPPorts = [993];
   };
 
   imports = [

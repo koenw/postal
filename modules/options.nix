@@ -1,8 +1,11 @@
 # Options exist in a separate file to make it more convenient to generate
 # documentation for them.
-{ config, lib, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  ...
+}:
+with lib; let
   cfg = config.postal;
 in {
   options.postal = {
@@ -14,19 +17,19 @@ in {
 
     fqdn = mkOption {
       type = types.str;
-      default = strings.concatStrings [ config.networking.hostName "." config.networking.domain ];
+      default = strings.concatStrings [config.networking.hostName "." config.networking.domain];
       example = "mail.example.com";
-      description = (mdDoc "The FQDN");
+      description = mdDoc "The FQDN";
     };
 
     aliases = mkOption {
       type = types.attrsOf types.str;
-      default = { };
+      default = {};
       example = {
-        "some_alias@example.com" =  "me@example.com";
-        "some_other_alias@example.com" =  "me@som_other_domain.example.com";
+        "some_alias@example.com" = "me@example.com";
+        "some_other_alias@example.com" = "me@som_other_domain.example.com";
       };
-      description = (mdDoc "Maps to postfix virtual aliases");
+      description = mdDoc "Maps to postfix virtual aliases";
     };
 
     mailboxes = mkOption {
@@ -42,16 +45,19 @@ in {
       });
       default = [];
       example = [
-        { user = "koen"; addresses = [ "me@example.com" ]; } ];
+        {
+          user = "koen";
+          addresses = ["me@example.com"];
+        }
+      ];
     };
 
     domains = mkOption {
       type = types.listOf types.str;
       default = [];
-      example = [ "example.com" "another.example" ];
+      example = ["example.com" "another.example"];
       description = "Domains to receive mail for";
     };
-
   };
 
   options.postal.acme = {
@@ -74,9 +80,9 @@ in {
     email = mkOption {
       default = config.security.acme.defaults.email;
       example = "hello@example.com";
-      description = (mdDoc ''
+      description = mdDoc ''
         E-mail to use for the NTS ACME certificates
-      '');
+      '';
     };
   };
 
@@ -97,7 +103,7 @@ in {
     domains = mkOption {
       type = types.listOf types.str;
       default = cfg.domains;
-      example = [ "example.com" "another.example" ];
+      example = ["example.com" "another.example"];
       description = "Domains to receive mail for";
     };
 
@@ -110,7 +116,7 @@ in {
 
     trustedNetworks = mkOption {
       type = types.listOf types.str;
-      default = [ ];
+      default = [];
       description = "Hosts to forward mail for without authentication";
     };
 
@@ -119,7 +125,6 @@ in {
       default = "milters";
       description = "System group common to the milters and postfix, used to own the communication sockets.";
     };
-
   };
 
   options.postal.opendkim = {
@@ -134,7 +139,6 @@ in {
       description = "Selector when signing in the opendkim milter";
       default = replaceStrings ["."] ["_"] config.networking.fqdn;
     };
-
   };
 
   options.postal.dovecot = {
@@ -216,7 +220,7 @@ in {
       type = types.bool;
       default = false;
       example = true;
-      description = (mdDoc "Enable local grafana instance (with tls + acme)");
+      description = mdDoc "Enable local grafana instance (with tls + acme)";
     };
 
     secret_key = mkOption {
@@ -227,9 +231,9 @@ in {
 
     domain = mkOption {
       type = types.str;
-      default = strings.concatStrings [ "grafana" "." cfg.fqdn ];
+      default = strings.concatStrings ["grafana" "." cfg.fqdn];
       example = "grafana.mail.example.com";
-      description = (mdDoc "The domain that grafana will be listening on. This domain should be globally resolvable for ACME and point to us.");
+      description = mdDoc "The domain that grafana will be listening on. This domain should be globally resolvable for ACME and point to us.";
     };
   };
 }

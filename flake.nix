@@ -5,8 +5,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
   };
 
-  outputs = { self, nixpkgs }@inputs:
-  let
+  outputs = {
+    self,
+    nixpkgs,
+  } @ inputs: let
     devSystems = [
       "x86_64-linux"
       "aarch64-linux"
@@ -15,36 +17,37 @@
 
     forAllDevSystems = fn:
       nixpkgs.lib.genAttrs devSystems
-      (system: fn {
-        pkgs = import nixpkgs { inherit system; };
-      });
+      (system:
+        fn {
+          pkgs = import nixpkgs {inherit system;};
+        });
   in {
     nixosModules = rec {
-      postal = ( import ./default.nix { } );
+      postal = import ./default.nix {};
       default = postal;
     };
 
-    checks = forAllDevSystems ( { pkgs }: {
-      postal = pkgs.callPackage ./checks/postal.nix { inherit self; };
-      # fmt-check = pkgs.stdenv.mkDerivation {
-      #   name = "fmt-check";
-      #   src = ./.;
-      #   doCheck = true;
-      #   dontBuild = true;
-      #   nativeBuildInputs = with pkgs; [
-      #     alejandra
-      #   ];
-      #   checkPhase = ''
-      #     alejandra --check .
-      #   '';
-      #   installPhase = "touch $out";
-      # };
+    checks = forAllDevSystems ({pkgs}: {
+      postal = pkgs.callPackage ./checks/postal.nix {inherit self;};
+      fmt = pkgs.stdenv.mkDerivation {
+        name = "fmt-check";
+        src = ./.;
+        doCheck = true;
+        nativeBuildInputs = with pkgs; [
+          alejandra
+        ];
+        checkPhase = ''
+          alejandra --check .
+        '';
+        buildPhase = "touch $out";
+      };
     });
 
-    devShells = forAllDevSystems ( { pkgs }: {
+    devShells = forAllDevSystems ({pkgs}: {
       default = pkgs.mkShell {
         buildInputs = with pkgs; [
           just
+          alejandra
         ];
 
         shellHook = ''

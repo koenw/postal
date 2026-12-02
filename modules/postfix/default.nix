@@ -1,6 +1,10 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.postfix;
 
   super = config.postal;
@@ -9,12 +13,14 @@ let
     name = "mailbox_maps";
     text = (
       concatStringsSep "\n"
-        (lists.imap1 (i: v: "${v}    lmtp\n")
-          (lists.flatten
-            (catAttrs "addresses" super.mailboxes)
-          )
+      (
+        lists.imap1 (i: v: "${v}    lmtp\n")
+        (
+          lists.flatten
+          (catAttrs "addresses" super.mailboxes)
         )
-     );
+      )
+    );
   };
 
   virtual_alias_maps = pkgs.writeTextFile {
@@ -26,14 +32,16 @@ let
   };
 
   virtual_mailbox_domains =
-      concatStringsSep ", "
-        (lists.imap1 (i: v: "${v}")
-          super.domains
-        );
+    concatStringsSep ", "
+    (
+      lists.imap1 (i: v: "${v}")
+      super.domains
+    );
 
   sender_whitelist =
     (concatStringsSep " OK\n"
-      cfg.senderWhitelist) + " OK\n";
+      cfg.senderWhitelist)
+    + " OK\n";
 in {
   config = mkIf cfg.enable {
     services.postfix = {
@@ -56,7 +64,7 @@ in {
 
         mynetworks = ["127.0.0.0/8"] ++ cfg.trustedNetworks;
 
-        inet_protocols = [ "ipv4" "ipv6" ];
+        inet_protocols = ["ipv4" "ipv6"];
 
         virtual_mailbox_domains = "${virtual_mailbox_domains}";
         virtual_mailbox_maps = "texthash:${virtual_mailbox_maps}";
@@ -153,7 +161,7 @@ in {
 
     security.acme = mkIf super.acme.enable {
       certs."${cfg.hostname}" = {
-        reloadServices = [ "postfix.service" ];
+        reloadServices = ["postfix.service"];
         email = super.acme.email;
         webroot = config.services.nginx.virtualHosts."${cfg.hostname}".acmeRoot;
       };
@@ -169,12 +177,11 @@ in {
       };
     };
 
-    networking.firewall.allowedTCPPorts = [ 587 25 ];
+    networking.firewall.allowedTCPPorts = [587 25];
 
     users.groups."${cfg.milterGroup}".members = [
       "${config.services.postfix.user}"
     ];
-
   };
 
   imports = [

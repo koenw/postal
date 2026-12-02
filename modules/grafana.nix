@@ -1,6 +1,10 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.grafana;
   super = config.postal;
 in {
@@ -35,7 +39,7 @@ in {
     };
 
     networking.firewall = {
-      allowedTCPPorts = [ 80 443 ];
+      allowedTCPPorts = [80 443];
     };
 
     services.nginx = {

@@ -1,12 +1,15 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.opendkim;
 
   super = config.postal;
 in {
   config = mkIf cfg.enable {
-
     nixpkgs.config.permittedInsecurePackages = [
       "opendkim-2.11.0-Beta2"
     ];

@@ -1,6 +1,10 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.prometheus;
   super = config.postal;
 in {
@@ -19,25 +23,29 @@ in {
       scrapeConfigs = [
         {
           job_name = "postfix";
-          static_configs = [{
-            targets = [ "localhost:${toString config.services.prometheus.exporters.postfix.port}" ];
-          }];
+          static_configs = [
+            {
+              targets = ["localhost:${toString config.services.prometheus.exporters.postfix.port}"];
+            }
+          ];
         }
         {
           job_name = "dovecot";
-          static_configs = [{
-            targets = [ "localhost:${toString config.services.prometheus.exporters.dovecot.port}" ];
-          }];
+          static_configs = [
+            {
+              targets = ["localhost:${toString config.services.prometheus.exporters.dovecot.port}"];
+            }
+          ];
         }
         {
           job_name = "node";
-          static_configs = [{
-            targets = [ "localhost:${toString config.services.prometheus.exporters.node.port}" ];
-          }];
+          static_configs = [
+            {
+              targets = ["localhost:${toString config.services.prometheus.exporters.node.port}"];
+            }
+          ];
         }
       ];
-
     };
-
   };
 }

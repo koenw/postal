@@ -1,6 +1,10 @@
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal.postfix;
 
   super = config.postal;
@@ -8,7 +12,7 @@ in {
   config = mkIf cfg.enable {
     systemd.services.opendmarc = {
       enable = true;
-      wantedBy = [ "multi-user.target" "postfix.service" ];
+      wantedBy = ["multi-user.target" "postfix.service"];
       serviceConfig = {
         Type = "forking";
         DynamicUser = true;
@@ -18,7 +22,7 @@ in {
 
     systemd.sockets.opendmarc = {
       enable = true;
-      wantedBy = [ "opendmarc.service" ];
+      wantedBy = ["opendmarc.service"];
     };
   };
 }

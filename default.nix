@@ -1,7 +1,10 @@
-{ ... }:
-{ config, lib, pkgs, ... }:
-with lib;
-let
+{...}: {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+with lib; let
   cfg = config.postal;
 in {
   config = mkIf cfg.enable {

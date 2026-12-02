@@ -1,9 +1,14 @@
-{ pkgs, lib, config, ... }:
-with lib;
-let
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+with lib; let
   cfg = config.postal.dovecot;
   super = config.postal;
-  sync-dovecot-userdb = pkgs.writeScriptBin "sync-dovecot-userdb"
+  sync-dovecot-userdb =
+    pkgs.writeScriptBin "sync-dovecot-userdb"
     ''
       #!${pkgs.python3}/bin/python3
 
@@ -15,18 +20,23 @@ let
 
       mailboxes = {
       ${(concatStringsSep ", " (
-        map (mailbox:
-          ("'" + (concatStrings
-                  (attrVals ["user"] mailbox)) +
-          "': " + "[" +
-            (concatStringsSep ", "
-              (map
-                (address: "'${address}'")
-                (flatten (attrVals ["addresses"]  mailbox))
-              )
-            ) +
-          "]"
-        )) super.mailboxes
+        map (mailbox: (
+          "'"
+          + (concatStrings
+            (attrVals ["user"] mailbox))
+          + "': "
+          + "["
+          + (
+            concatStringsSep ", "
+            (
+              map
+              (address: "'${address}'")
+              (flatten (attrVals ["addresses"] mailbox))
+            )
+          )
+          + "]"
+        ))
+        super.mailboxes
       ))}
       }
 
@@ -85,13 +95,13 @@ let
         generateUserdb(mailboxes, args.userdb, args.shadow)
     '';
 in {
-    systemd.services.sync-dovecot-userdb = {
-      enable = true;
-      wantedBy = ["multi-user.target" "sysinit-reactivation.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        User = "root";
-        ExecStart = "${sync-dovecot-userdb}/bin/sync-dovecot-userdb --userdb ${cfg.userdb} --shadow ${cfg.shadow}";
-      };
+  systemd.services.sync-dovecot-userdb = {
+    enable = true;
+    wantedBy = ["multi-user.target" "sysinit-reactivation.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "root";
+      ExecStart = "${sync-dovecot-userdb}/bin/sync-dovecot-userdb --userdb ${cfg.userdb} --shadow ${cfg.shadow}";
     };
+  };
 }
