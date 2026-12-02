@@ -14,13 +14,13 @@ let
         }
         fifo_listener old-stats-mail {
           mode = 0660
-          user = ${config.services.dovecot2.user}
-          group = ${config.services.dovecot2.group}
+          user = ${cfg.user}
+          group = ${cfg.group}
         }
         fifo_listener old-stats-user {
           mode = 0660
-          user = ${config.services.dovecot2.user}
-          group = ${config.services.dovecot2.group}
+          user = ${cfg.user}
+          group = ${cfg.group}
         }
       }
       plugin {

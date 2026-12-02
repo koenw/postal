@@ -167,6 +167,17 @@ in {
       default = "/srv/mail";
       description = "Path to maildir root";
     };
+
+    user = mkOption {
+      type = types.str;
+      default = "dovecot2";
+    };
+
+    group = mkOption {
+      type = types.str;
+      default = "dovecot2";
+      description = "Group to run dovecot as";
+    };
   };
 
   options.postal.rspamd = {

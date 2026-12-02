@@ -39,14 +39,14 @@ let
 
 
       def set_userdb_perms(dbfile: str | os.PathLike):
-        uid = pwd.getpwnam('${config.services.dovecot2.user}').pw_uid
-        gid = grp.getgrnam('${config.services.dovecot2.group}').gr_gid
+        uid = pwd.getpwnam('${cfg.user}').pw_uid
+        gid = grp.getgrnam('${cfg.group}').gr_gid
         os.chown(dbfile, uid, gid)
         os.chmod(dbfile, stat.S_IRUSR | stat.S_IRGRP)
 
 
       def set_shadow_perms(dbfile: str | os.PathLike):
-        gid = grp.getgrnam('${config.services.dovecot2.group}').gr_gid
+        gid = grp.getgrnam('${cfg.group}').gr_gid
         os.chown(dbfile, 0, gid)
         os.chmod(dbfile, stat.S_IRUSR | stat.S_IRGRP)
 

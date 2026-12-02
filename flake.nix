@@ -2,6 +2,7 @@
   description = "Simple NixOS mail server";
 
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
   };
 
   outputs = { self, nixpkgs }@inputs:
@@ -22,6 +23,23 @@
       postal = ( import ./default.nix { } );
       default = postal;
     };
+
+    checks = forAllDevSystems ( { pkgs }: {
+      postal = pkgs.callPackage ./checks/postal.nix { inherit self; };
+      # fmt-check = pkgs.stdenv.mkDerivation {
+      #   name = "fmt-check";
+      #   src = ./.;
+      #   doCheck = true;
+      #   dontBuild = true;
+      #   nativeBuildInputs = with pkgs; [
+      #     alejandra
+      #   ];
+      #   checkPhase = ''
+      #     alejandra --check .
+      #   '';
+      #   installPhase = "touch $out";
+      # };
+    });
 
     devShells = forAllDevSystems ( { pkgs }: {
       default = pkgs.mkShell {

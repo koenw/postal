@@ -2,8 +2,9 @@
 with lib;
 let
   cfg = config.postal.rspamd;
+  super = config.postal;
 in {
-  config = mkIf cfg.enable {
+  config = mkIf (super.enable && super.postfix.enable && cfg.enable) {
     services.rspamd = {
       enable = true;
       postfix.enable = true;

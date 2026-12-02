@@ -36,8 +36,8 @@ let
       )
       )}]
 
-      dovecot_uid = pwd.getpwnam('${config.services.dovecot2.user}').pw_uid
-      dovecot_gid = grp.getgrnam('${config.services.dovecot2.group}').gr_gid
+      dovecot_uid = pwd.getpwnam('${cfg.user}').pw_uid
+      dovecot_gid = grp.getgrnam('${cfg.group}').gr_gid
 
 
       def create_maildirs(mailboxes: dict[str, list[str]], output_file: str):
