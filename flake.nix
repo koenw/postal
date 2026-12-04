@@ -2,7 +2,7 @@
   description = "Simple NixOS mail server";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
   };
 
   outputs = {
@@ -29,6 +29,9 @@
 
     checks = forAllDevSystems ({pkgs}: {
       postal = pkgs.callPackage ./checks/postal.nix {inherit self;};
+      postfix = pkgs.callPackage ./checks/postfix.nix {inherit self;};
+      dovecot = pkgs.callPackage ./checks/dovecot.nix {inherit self;};
+      rspamd = pkgs.callPackage ./checks/rspamd.nix {inherit self;};
       fmt = pkgs.stdenv.mkDerivation {
         name = "fmt-check";
         src = ./.;

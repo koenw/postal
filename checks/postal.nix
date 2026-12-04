@@ -7,7 +7,7 @@ pkgs.testers.runNixOSTest {
 
   node.pkgsReadOnly = false;
 
-  nodes.example = {
+  nodes.basic_example = {
     config,
     pkgs,
     ...
@@ -16,8 +16,10 @@ pkgs.testers.runNixOSTest {
       self.nixosModules.postal
     ];
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 
-  testScript = "";
+  testScript = ''
+    basic_example.wait_for_unit("default.target")
+  '';
 }
