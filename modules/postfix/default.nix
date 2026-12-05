@@ -111,13 +111,10 @@ in {
           "reject_non_fqdn_recipient"
           "reject_unknown_recipient_domain"
           "reject_unknown_sender_domain"
-          "reject_unverified_recipient" # Makes aliases difficult
+          # "reject_unverified_recipient" # Makes aliases difficult
+          "reject_unlisted_recipient"
           "check_policy_service unix:private/policyd-spf"
           "check_client_access texthash:/etc/postfix_sender_whitelist"
-          #"reject_rbl_client zen.spamhaus.org"
-          #"reject_rhsbl_reverse_client dbl.spamhaus.org"
-          #"reject_rhsbl_helo dbl.spamhaus.org"
-          #"reject_rhsbl_sender dbl.spamhaus.org"
         ];
 
         smtpd_sender_restrictions = [
