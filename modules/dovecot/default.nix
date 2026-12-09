@@ -45,6 +45,7 @@ in {
           # the user defined in mail_uid and mail_gid will be automatically created.
           mail_uid = "${cfg.user}";
           mail_gid = "${cfg.group}";
+          first_valid_uid = 40;
 
           ssl = "required";
           ssl_server_key_file = mkIf super.acme.enable "/var/lib/acme/${cfg.hostname}/key.pem";
