@@ -38,6 +38,7 @@ in {
     ./modules/autoconfig.nix
     ./modules/mta-sts.nix
     ./modules/postfix
+    ./modules/rspamd
     ./modules/dovecot
     ./modules/prometheus.nix
     ./modules/grafana.nix

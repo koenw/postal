@@ -183,6 +183,5 @@ in {
 
   imports = [
     ./opendkim.nix
-    ./rspamd.nix
   ];
 }
