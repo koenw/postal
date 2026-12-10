@@ -149,7 +149,7 @@ in {
             active_path = "~/.dovecot.sieve";
           };
 
-          sieve_extensions = ["vacation" "vacation-seconds" "fileinto" "envelope" "variables" "subaddress"];
+          sieve_extensions = ["vacation" "vacation-seconds" "fileinto" "envelope" "variables" "subaddress" "mailbox"];
           sieve_implicit_extensions = ["vnd.dovecot.report"];
           sieve_plugins = ["sieve_imapsieve"];
           imapsieve_url = "sieve://${cfg.hostname}";
