@@ -66,15 +66,7 @@ with lib; let
           uid = user.pw_uid
           gid = grp.getgrnam(username).gr_gid
 
-          # The directory mail is stored
-          #os.makedirs(root / domain / username, mode=0o700, exist_ok=True)
-          #os.chown(root / domain / username, uid, gid)
-
           for email in emails:
-            if not os.path.islink(root / email):
-              # This directory will be used to store sieve scripts
-              os.symlink(root / username, root / email)
-
             user, domain = email.split("@")
             # This directory will be used to store mail
             os.makedirs(root / domain / user, mode=0o701, exist_ok=True)

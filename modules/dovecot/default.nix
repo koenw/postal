@@ -145,8 +145,8 @@ in {
 
           "sieve_script personal" = {
             type = "personal";
-            path = "${cfg.mail_root}/%{user}/sieve";
-            active_path = "${cfg.mail_root}/%{user}/.dovecot.sieve";
+            path = "~/sieve";
+            active_path = "~/.dovecot.sieve";
           };
 
           sieve_extensions = ["vacation" "vacation-seconds" "fileinto" "envelope" "variables" "subaddress"];

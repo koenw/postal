@@ -52,7 +52,7 @@ with lib; let
       }
 
 
-      def generate_sieve_examples(mailboxes: dict[str, list[str]], root):
+      def generate_sieve_examples(mailboxes: dict[str, list[str]]):
         for username in mailboxes.keys():
           try:
             user = pwd.getpwnam(username)
@@ -61,7 +61,8 @@ with lib; let
               file=sys.stderr)
             continue
 
-          sieve_dir = Path(root) / Path(username) / Path("sieve")
+          # sieve_dir = Path(root) / Path(username) / Path("sieve")
+          sieve_dir = Path(user.pw_dir) / Path("sieve")
 
           os.makedirs(sieve_dir, mode=0o771, exist_ok=True)
 
@@ -74,10 +75,9 @@ with lib; let
 
       if __name__ == '__main__':
         parser = argparse.ArgumentParser(prog="generate-sieve-examples")
-        parser.add_argument('--maildir-root', required=True)
         args = parser.parse_args()
 
-        generate_sieve_examples(mailboxes, args.maildir_root)
+        generate_sieve_examples(mailboxes)
     '';
 in {
   systemd.services.generate-sieve-examples = {
@@ -87,7 +87,7 @@ in {
     serviceConfig = {
       Type = "oneshot";
       User = "root";
-      ExecStart = "${generate-sieve-examples}/bin/generate-sieve-examples --maildir-root ${cfg.mail_root}";
+      ExecStart = "${generate-sieve-examples}/bin/generate-sieve-examples";
     };
   };
 }
