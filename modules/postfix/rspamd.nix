@@ -16,7 +16,21 @@ in {
         "milter_headers.conf".text = ''
           skip_local = false;
         '';
+        "redis.conf".text = mkIf cfg.enableBayesianClassifier ''
+          servers = "${config.services.redis.servers.rspamd.unixSocket}";
+        '';
+        "classifier-bayes.conf".text = mkIf cfg.enableBayesianClassifier ''
+          backend = "redis";
+          autolearn = true;
+        '';
       };
+    };
+
+    services.redis.servers.rspamd = mkIf cfg.enableBayesianClassifier {
+      enable = true;
+      # Disable TCP listener
+      port = 0;
+      user = config.services.rspamd.user;
     };
 
     services.postfix.settings.main = {

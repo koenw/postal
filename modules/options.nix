@@ -190,6 +190,11 @@ in {
       default = config.postal.postfix.enable;
       description = "Enable rspamd integration";
     };
+    enableBayesianClassifier = mkOption {
+      type = types.bool;
+      description = "Enable and configure bayesian classifier using redis";
+      default = config.postal.rspamd.enable;
+    };
   };
 
   options.postal.autoconfig = {
